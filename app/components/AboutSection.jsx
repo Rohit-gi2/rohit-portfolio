@@ -1,95 +1,28 @@
-"use client";
-import React, { useTransition, useState } from "react";
-import Image from "next/image";
-import TabButton from "./TabButton";
-
-const TAB_DATA = [
-  {
-    title: "Skills",
-    id: "skills",
-    content: (
-      <ul className="list-disc pl-2">
-        <li>React.js</li>
-        <li>JavaScript</li>
-        <li>Node.js</li>
-        <li>Express</li>
-        <li>PostgreSQL</li>
-        <li>Python</li>
-        <li>Agentic AI/LLM</li>
-        <li>AWS/MS Azure</li>
-      </ul>
-    ),
-  },
-  {
-    title: "Education",
-    id: "education",
-    content: (
-      <ul className="list-disc pl-2">
-        <li>Master of Science, Information</li>
-        <li>University of Wisconsin, Madison</li>
-      </ul>
-    ),
-  },
-  {
-    title: "Certifications",
-    id: "certifications",
-    content: (
-      <ul className="list-disc pl-2">
-        <li>Project Management Essential Certified: Agile Development</li>
-        <li>Data Structures and Algorithms</li>
-      </ul>
-    ),
-  },
-];
-
-const AboutSection = () => {
-  const [tab, setTab] = useState("skills");
-  const [isPending, startTransition] = useTransition();
-
-  const handleTabChange = (id) => {
-    startTransition(() => {
-      setTab(id);
-    });
-  };
-
+export default function AboutSection({ headingLevel: Heading = "h2" }) {
   return (
-    <section className="about-section text-white" id="about">
-      <div className="about-grid md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16">
-        <Image className="about-image" src="/images/agent-orbit.svg" width={500} height={500} alt="Abstract orbital network illustration" />
-        <div className="mt-4 md:mt-0 text-left flex flex-col h-full">
-          <h2 className="text-4xl font-bold text-white mb-4">About Me</h2>
-          <p className="text-base lg:text-lg">
-          I am a full-stack software engineer with a strong enthusiasm for developing engaging and responsive web applications. My background includes hands-on experience with technologies such as JavaScript, React, Redux, Node.js, Express, Python, SQL, NoSQL, HTML, CSS, Git and AWS/MS Azure cloud deployment. I am a fast and adaptable learner, always eager to explore new tools and enhance my technical expertise. I thrive in collaborative environments and enjoy working alongside others to build innovative and high-performing applications.          </p>
-          <div className="about-tabs flex flex-row font-bold justify-start mt-8">
-            <TabButton
-              selectTab={() => handleTabChange("skills")}
-              active={tab === "skills"}
-            >
-              {" "}
-              Skills{" "}
-            </TabButton>
-            <TabButton
-              selectTab={() => handleTabChange("education")}
-              active={tab === "education"}
-            >
-              {" "}
-              Education{" "}
-            </TabButton>
-            <TabButton
-              selectTab={() => handleTabChange("certifications")}
-              active={tab === "certifications"}
-            >
-              {" "}
-              Certifications{" "}
-            </TabButton>
-          </div>
-          <div className="about-content mt-8">
-            {TAB_DATA.find((t) => t.id === tab).content}
-          </div>
+    <section id="about" className="portfolio-section">
+      <header className="mb-8 text-center sm:mb-14">
+        <span className="inline-flex rounded-full border border-accent/20 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.2em] text-accent">
+          ABOUT
+        </span>
+        <Heading className="mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-bold tracking-[-0.045em]">About Me</Heading>
+        <p className="mt-4 text-base text-muted sm:text-lg">Background, approach and what I care about.</p>
+      </header>
+      <div className="grid gap-5 md:grid-cols-[2fr_1fr]">
+        <div className="glass-panel space-y-4 p-6 text-lg leading-relaxed text-muted sm:p-8">
+          <p>
+            I am a software engineer with 5+ years of experience building enterprise web applications. I work across React and TypeScript interfaces, Python and Node.js services, and SQL databases to support workflows from data intake through review and reporting.
+          </p>
+          <p>
+            I build full-stack applications that make complex workflows easier to manage. In my recent projects, I have built AI-assisted invoice reconciliation with background processing and audit logs, automated scientific image synchronization, and integrated real-time document generation progress into an ADA eligibility platform. Outside work, I like to play video games and experiment with Indian food recipes.
+          </p>
+        </div>
+        <div className="glass-panel p-6 sm:p-8">
+          <h3 className="text-lg font-semibold">Based in Dallas, TX</h3>
+          <p className="mt-3 text-muted">Open to software engineering opportunities across US</p>
+          <a href="mailto:i.rohit777@outlook.com" className="mt-5 inline-block break-all text-accent hover:underline">i.rohit777@outlook.com</a>
         </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
+}

@@ -1,72 +1,64 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import React, { useState } from "react";
-import NavLink from "./NavLink";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
-import MenuOverlay from "./MenuOverlay";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
-const navLinks = [
-    {
-        title: "About",
-        path: "#about",
-    },
-    {
-        title: "Projects",
-        path: "#projects",
-    },
-    {
-        title: "Contact",
-        path: "#contact",
-    },
-];
+const sections = ["Home", "About", "Skills", "Experience", "Projects", "Education", "Blog", "Contact"];
 
-const Navbar = () => {
-    const [navbarOpen, setNavbarOpen] = useState(false);
+export default function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
-    return (
-        <nav className="site-nav fixed mx-auto border border-[#33353F] top-0 left-0 right-0 z-10 bg-[#121212] bg-opacity-100">
-            <div className="flex container lg:py-4 flex-wrap items-center justify-between mx-auto px-4 py-2">
-                <Link href="/" className="block w-[40px] md:w-[60px]">
-                    <Image
-                        src="/images/logo.png"
-                        alt="Logo"
-                        width={60}
-                        height={60}
-                        className="h-auto w-full"
-                        priority
-                    />
+  useEffect(() => {
+    const updateActive = () => {
+      setScrolled(window.scrollY > 0);
+      if (pathname !== "/") return;
+      const visibleSection = sections.findLast((section) => {
+        const element = document.getElementById(section.toLowerCase());
+        return element && element.getBoundingClientRect().top <= 120;
+      });
+      setActive(visibleSection?.toLowerCase() ?? "home");
+    };
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    return () => window.removeEventListener("scroll", updateActive);
+  }, [pathname]);
+
+  const currentSection = pathname === "/" ? active : pathname.slice(1);
+
+  return (
+    <nav
+      aria-label="Portfolio"
+      className={`fixed inset-x-0 top-0 z-20 backdrop-blur-xl motion-safe:transition-colors ${scrolled ? "bg-background/75" : "bg-transparent"}`}
+    >
+      <div className="mx-auto grid min-h-16 max-w-[84rem] grid-cols-[1fr_auto_auto] items-center gap-x-3 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:pt-2">
+        <Link href="/#home" onClick={() => setOpen(false)} className="w-fit">
+          <Image src="/images/logo.png" alt="Rohit, home" width={44} height={44} className="h-auto" />
+        </Link>
+        <button type="button" aria-expanded={open} aria-controls="portfolio-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="col-start-3 row-start-1 rounded-lg border border-line p-2 lg:hidden">
+          {open ? <XMarkIcon className="size-5" /> : <Bars3Icon className="size-5" />}
+        </button>
+        <ul id="portfolio-links" className={(open ? "flex" : "hidden") + " col-span-3 mb-3 flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:col-span-1 lg:mb-0 lg:flex lg:flex-row lg:rounded-full"}>
+          {sections.map((section) => {
+            const id = section.toLowerCase();
+            return (
+              <li key={id}>
+                <Link href={"/#" + id} onClick={() => setOpen(false)} aria-current={currentSection === id ? "location" : undefined} className="block rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-white/5 hover:text-white aria-[current=location]:bg-cyan-300/15 aria-[current=location]:text-accent aria-[current=location]:ring-1 aria-[current=location]:ring-inset aria-[current=location]:ring-accent/35 xl:px-5">
+                  {section}
                 </Link>
-                <div className="mobile-menu block md:hidden">
-                    {!navbarOpen ? (
-                        <button
-                            onClick={() => setNavbarOpen(true)}
-                            className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-                        >
-                            <Bars3Icon className="h-5 w-5" />
-                        </button>
-                    ) : (
-                        <button
-                            onClick={() => setNavbarOpen(false)}
-                            className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-                        >
-                            <XMarkIcon className="h-5 w-5" />
-                        </button>
-                    )}
-                </div>
-                <div className="menu hidden md:block md:w-auto" id="navbar">
-                    <ul className="nav-links flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
-                        {navLinks.map((link, index) => (
-                            <li key={index}>
-                                <NavLink href={link.path} title={link.title} />
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-            {navbarOpen ? <MenuOverlay links={navLinks} /> : null}
-        </nav>
-    );
-};
-
-export default Navbar;
+              </li>
+            );
+          })}
+        </ul>
+        <Link href="/#contact" onClick={() => setOpen(false)} className="col-start-2 row-start-1 justify-self-end rounded-full border border-accent/45 px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/10 sm:px-5 lg:col-start-3">
+          Hire me
+        </Link>
+      </div>
+    </nav>
+  );
+}

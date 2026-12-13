@@ -1,137 +1,109 @@
 "use client";
-import React, { useState } from "react";
-import GithubIcon from "../../public/images/github-icon.svg";
-import LinkedinIcon from "../../public/images/linkedin-icon.svg";
-import Link from "next/link";
+
+import { useState } from "react";
 import Image from "next/image";
+import { EnvelopeIcon, MapPinIcon, PaperAirplaneIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import githubIcon from "@/public/images/github-icon.svg";
+import linkedinIcon from "@/public/images/linkedin-icon.svg";
 
-const EmailSection = () => {
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
+const fieldClass = "mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-foreground placeholder:text-muted/75";
+const socialClass = "grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 hover:border-accent/50 hover:bg-white/10";
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const data = {
-      email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value,
-    };
-    const JSONdata = JSON.stringify(data);
-    const endpoint = "/api/send";
+export default function EmailSection() {
+  const [status, setStatus] = useState("idle");
 
-    const options = {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSONdata,
-    };
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (status === "sending") return;
 
-    const response = await fetch(endpoint, options);
-    const resData = await response.json();
-
-    if (response.status === 200) {
-      console.log("Message sent.");
-      setEmailSubmitted(true);
+    const fields = new FormData(event.currentTarget);
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: fields.get("email"),
+          subject: fields.get("subject"),
+          message: `Name: ${fields.get("name")}\n\n${fields.get("message")}`,
+        }),
+      });
+      const result = await response.json();
+      setStatus(response.ok && result.success && !result.data?.error ? "sent" : "error");
+    } catch {
+      setStatus("error");
     }
-  };
+  }
 
   return (
-    <section
-      id="contact"
-      className="contact-section grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative"
-    >
-      <div className="bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2"></div>
-      <div className="contact-copy z-10">
-        <h5 className="text-xl font-bold text-white my-2">
-          Let&apos;s Connect
-        </h5>
-        <p className="text-[#ADB7BE] mb-4 max-w-md">
-          {" "}
-          I&apos;m currently looking for new opportunities, my inbox is always
-          open. Whether you have a question or just want to say hi, I&apos;ll
-          try my best to get back to you!
-        </p>
-        <div className="socials flex flex-row gap-2">
-          <Link href="https://github.com/Rohit-gi">
-            <Image src={GithubIcon} alt="Github Icon" />
-          </Link>
-          <Link href="https://www.linkedin.com/in/rohit-k96/">
-            <Image src={LinkedinIcon} alt="Linkedin Icon" />
-          </Link>
+    <section id="contact" className="portfolio-section">
+      <header className="mb-12 text-center sm:mb-20">
+        <span className="inline-flex rounded-full border border-accent/20 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.2em] text-accent">CONTACT</span>
+        <h2 className="mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-bold tracking-[-0.045em]">Get In Touch</h2>
+        <p className="mt-4 text-base text-muted sm:text-lg">Have a project or a role in mind? Send me a message.</p>
+      </header>
+      <div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="glass-panel p-6 sm:p-8">
+          <dl className="space-y-5">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+              <EnvelopeIcon aria-hidden="true" className="size-10 rounded-xl border border-white/10 bg-white/5 p-2.5 text-accent" />
+              <div>
+                <dt className="text-sm text-muted">Email</dt>
+                <dd><a href="mailto:i.rohit777@outlook.com" className="break-all font-semibold hover:text-accent">i.rohit777@outlook.com</a></dd>
+              </div>
+            </div>
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+              <MapPinIcon aria-hidden="true" className="size-10 rounded-xl border border-white/10 bg-white/5 p-2.5 text-accent" />
+              <div>
+                <dt className="text-sm text-muted">Location</dt>
+                <dd className="font-semibold">Dallas, TX</dd>
+              </div>
+            </div>
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+              <PhoneIcon aria-hidden="true" className="size-10 rounded-xl border border-white/10 bg-white/5 p-2.5 text-accent" />
+              <div>
+                <dt className="text-sm text-muted">Phone</dt>
+                <dd><a href="tel:+16082398983" className="font-semibold hover:text-accent">+1-608-239-8983</a></dd>
+              </div>
+            </div>
+          </dl>
+          <div className="mt-7 flex gap-3">
+            <a href="https://github.com/Rohit-gi2" aria-label="GitHub" className={socialClass}><Image src={githubIcon} alt="" width={20} height={20} /></a>
+            <a href="https://www.linkedin.com/in/rohit-k96/" aria-label="LinkedIn" className={socialClass}><Image src={linkedinIcon} alt="" width={20} height={20} /></a>
+          </div>
         </div>
-      </div>
-      <div className="contact-form-wrap">
-        {emailSubmitted ? (
-          <p className="text-green-500 text-sm mt-2">
-            Email sent successfully!
-          </p>
-        ) : (
-          <form className="contact-form flex flex-col" onSubmit={handleSubmit}>
-            <div className="mb-6">
-              <label
-                htmlFor="email"
-                className="text-white block mb-2 text-sm font-medium"
-              >
-                Your email
-              </label>
-              <input
-                name="email"
-                type="email"
-                id="email"
-                required
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                placeholder="alexsmith@gmail.com"
-              />
-            </div>
-            <div className="mb-6">
-              <label
-                htmlFor="subject"
-                className="text-white block text-sm mb-2 font-medium"
-              >
+        <div className="glass-panel p-6 sm:p-8">
+          {status === "sent" ? (
+            <p role="status" className="text-accent">Message sent successfully.</p>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block text-sm font-medium text-muted">
+                  Name
+                  <input name="name" autoComplete="name" required placeholder="Your name" className={fieldClass} />
+                </label>
+                <label className="block text-sm font-medium text-muted">
+                  Email
+                  <input name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={fieldClass} />
+                </label>
+              </div>
+              <label className="block text-sm font-medium text-muted">
                 Subject
+                <input name="subject" required placeholder="What is it about?" className={fieldClass} />
               </label>
-              <input
-                name="subject"
-                type="text"
-                id="subject"
-                required
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                placeholder="What's on your mind?"
-              />
-            </div>
-            <div className="mb-6">
-              <label
-                htmlFor="message"
-                className="text-white block text-sm mb-2 font-medium"
-              >
+              <label className="block text-sm font-medium text-muted">
                 Message
+                <textarea name="message" rows={5} required placeholder="Tell me about your project or role" className={fieldClass + " resize-y"} />
               </label>
-              <textarea
-                name="message"
-                id="message"
-                required
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                placeholder="Let's talk about..."
-              />
-            </div>
-            <button
-              type="submit"
-              className="cursor-pointer bg-purple-500 hover:bg-purple-600 text-white font-medium py-2.5 px-5 rounded-lg w-full"
-            >
-              Send Message
-            </button>
-
-            {emailSubmitted && (
-              <p className="text-green-500 text-sm mt-4">
-                Email sent successfully!
-              </p>
-            )}
-          </form>
-
-        )}
+              {status === "error" && <p role="alert" className="text-sm text-rose-200">Your message could not be sent. Try again or email me directly.</p>}
+              <button type="submit" disabled={status === "sending"} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background hover:bg-cyan-200 disabled:opacity-60">
+                {status === "sending" ? "Sending…" : "Send message"}
+                <PaperAirplaneIcon aria-hidden="true" className="size-5" />
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );
-};
-
-export default EmailSection;
+}

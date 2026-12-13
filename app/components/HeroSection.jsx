@@ -1,85 +1,53 @@
-"use client";
-import React from "react";
 import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import portrait from "@/public/images/hero-image-new.jpg";
+import { ChatBubbleOvalLeftIcon, EnvelopeIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
+import githubIcon from "@/public/images/github-icon.svg";
+import linkedinIcon from "@/public/images/linkedin-icon.svg";
 
-const HeroSection = () => {
-    return (
-        <section className="hero-section lg:py-16">
-            <div className="grid grid-cols-1 sm:grid-cols-12">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="hero-copy col-span-8 place-self-center text-center sm:text-left justify-self-start"
-                >
-                    <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-6xl lg:leading-normal font-extrabold">
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-600">
-                            Hello, I&apos;m{" "}
-                        </span>
-                        <br></br>
-                        <span className="hero-name">Rohit</span>
-                    </h1>
-                    <p className="hero-role-container">
-                        <TypeAnimation
-                            sequence={[
-                                "Software Engineer",
-                                3000,
-                                "Front-End Engineer",
-                                3000,
-                                "Full-stack Software Developer",
-                                3000,
-                            ]}
-                            wrapper="span"
-                            className="hero-role"
-                            speed={20}
-                            repeat={Infinity}
-                        />
-                    </p>
-                    <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-                    Skilled in developing full-stack scalable software applications and user interfaces for AI-powered features, with a strong focus on learning emerging technologies to enhance usability and contribute meaningfully to product success.
-                    </p>
-                    <div>
-                        <Link
-                            href="/#contact"
-                            className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-purple-500 to-blue-500 hover:bg-slate-200 text-white"
-                        >
-                            Hire Me
-                        </Link>
-                        <Link
-                            href="https://www.linkedin.com/in/rohit-k96/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-1 inline-block py-1 w-full sm:w-fit rounded-full bg-gradient-to-br from-purple-500 to-teal-500 hover:bg-slate-800 text-white mt-3"
-                        >
-                            <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
-                             Connect
-                            </span>
-                        </Link>
-                    </div>
-                </motion.div>
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="hero-visual col-span-4 place-self-center mt-4 lg:mt-0"
-                >
-                    <div className="rounded-full bg-[#181818] w-[250px] h-[250px] lg:w-[400px] lg:h-[400px] relative overflow-hidden">
-                        <Image
-                            src="/images/agent-workflow.svg"
-                            alt="Abstract illustration of an AI agent workflow"
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 250px, 400px"
-                            className="object-contain"
-                        />
-                    </div>
-                </motion.div>
-            </div>
-        </section>
-    );
-};
+const highlights = [
+  { value: "5+", label: "Years of experience", href: "#experience" },
+  { value: "10+", label: "Projects delivered", href: "#projects" },
+  { value: "30+", label: "Skills & tools", href: "#skills" },
+];
 
-export default HeroSection;
+const iconLink = "grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 text-muted hover:border-accent/50 hover:bg-white/10 hover:text-accent";
+
+export default function HeroSection() {
+  return (
+    <section id="home" aria-labelledby="intro-heading" className="flex min-h-[min(48rem,calc(100svh-4rem))] scroll-mt-16 flex-col items-center justify-center py-14 text-center sm:pt-16 sm:pb-20">
+      <a href="#contact" className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent/50 hover:bg-accent/10">
+        <ChatBubbleOvalLeftIcon aria-hidden="true" className="size-5 text-accent" />
+        Let’s connect
+      </a>
+      <div className="mb-6 rounded-full bg-gradient-to-br from-violet-500 via-sky-400 to-accent p-[2px] shadow-[0_0_70px_-16px_#7975ff]">
+        <Image src={portrait} alt="Rohit’s illustrated avatar" priority sizes="(min-width: 640px) 160px, 120px" className="size-[120px] rounded-full bg-panel object-cover sm:size-40" />
+      </div>
+      <p className="mb-3 text-base font-medium text-muted sm:text-lg">Hello, I’m</p>
+      <h1 id="intro-heading" className="text-[clamp(4rem,9vw,6.75rem)] leading-none font-bold tracking-tighter">Rohit</h1>
+      <p className="mt-5 bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-2xl font-semibold text-transparent sm:mt-7 sm:text-3xl">Software Engineer</p>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Passionate developer with 5+ years of experience building scalable web applications and crafting solutions for enterprise workflows. I combine technical expertise with design thinking to deliver products that users love
+      </p>
+      <div className="mt-9 flex flex-wrap justify-center gap-4 sm:mt-11">
+        <a href="#projects" className="rounded-full bg-accent px-7 py-3 font-semibold text-background hover:bg-cyan-200">Explore my work</a>
+        <a href="#contact" className="rounded-full border border-white/20 bg-white/5 px-7 py-3 font-semibold hover:border-accent">Get in touch</a>
+      </div>
+      <div className="mt-9 flex flex-wrap justify-center gap-3 sm:mt-11">
+        <a href="mailto:i.rohit777@outlook.com" aria-label="Email Rohit" className={iconLink}><EnvelopeIcon aria-hidden="true" className="size-5" /></a>
+        <a href="https://github.com/Rohit-gi2" aria-label="GitHub" className={iconLink}><Image src={githubIcon} alt="" width={20} height={20} /></a>
+        <a href="https://www.linkedin.com/in/rohit-k96/" aria-label="LinkedIn" className={iconLink}><Image src={linkedinIcon} alt="" width={20} height={20} /></a>
+        <a href="#home" aria-label="Portfolio home" className={iconLink}><GlobeAltIcon aria-hidden="true" className="size-5" /></a>
+      </div>
+      <ul aria-label="Portfolio highlights" className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-2 sm:mt-24 sm:gap-4">
+        {highlights.map(({ value, label, href }) => (
+          <li key={href} className="rounded-[1.25rem] bg-[#114d73]">
+            <a href={href} className="flex h-full flex-col items-center justify-center gap-1.5 rounded-[inherit] border border-sky-300/15 px-2 py-4 hover:border-accent/50 sm:py-5">
+              <span className="text-2xl font-bold text-[#91bcff] tabular-nums sm:text-4xl">{value}</span>
+              <span className="text-[0.625rem] font-bold tracking-wider text-[#b9d1e4] uppercase sm:text-xs">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

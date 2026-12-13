@@ -1,23 +1,25 @@
 import HeroSection from "./components/HeroSection";
-import Navbar from "./components/NavBar";
 import AboutSection from "./components/AboutSection";
-import AchievementsSection from "./components/AchievementsSection";
-import ProjectsSection from "./components/ProjectsSection";
 import EmailSection from "./components/EmailSection";
-import Footer from "./components/Footer";
+import ExperienceSection from "./components/ExperienceSection";
+import SkillsSection from "./components/SkillsSection";
+import ProjectsSection from "./components/ProjectsSection";
+import EducationSection from "./components/EducationSection";
 
 export default function Home() {
   return (
-    <main className="site-shell flex min-h-screen flex-col">
-    <Navbar />
-    <div className="site-content container mt-24 mx-auto px-12 py-4">
+    <>
       <HeroSection />
-      <AchievementsSection />
       <AboutSection />
-      <ProjectsSection />
+      <SkillsSection />
+      <ExperienceSection />
+      <ProjectsSection headingLevel="h2" />
+      <EducationSection />
+      <section id="blog" className="portfolio-section">
+        <h2 className="section-title">Blog</h2>
+        <p className="text-center text-muted">Posts coming soon.</p>
+      </section>
       <EmailSection />
-    </div>
-    <Footer />
-  </main>
+    </>
   );
 }
