@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "@/public/images/hero-image-new.jpg";
+import portrait from "@/public/images/hero-image-new.png";
 import { ChatBubbleOvalLeftIcon, EnvelopeIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import githubIcon from "@/public/images/github-icon.svg";
 import linkedinIcon from "@/public/images/linkedin-icon.svg";
