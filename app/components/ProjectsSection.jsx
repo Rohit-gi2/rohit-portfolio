@@ -17,6 +17,7 @@ const projects = [
   },
   {
     title: "Bank-to-Invoice Reconciliation",
+    id: "bank-to-invoice-reconciliation",
     description: "AI-enabled financial reconciliation system that matches bank transactions to invoices using deterministic rules and Gemini function calling. Asynchronous CSV processing, decision review and audit logs support traceable reconciliation workflows.",
     stack: "React · FastAPI · PostgreSQL · Gemini API · RabbitMQ · Docker",
     gitUrl: "https://github.com/Rohit-gi2/reconciliation-agent",
@@ -66,7 +67,7 @@ export default function ProjectsSection({ headingLevel: Heading = "h1" }) {
       </header>
       <ul className="grid gap-5 md:grid-cols-2">
         {projects.map((project) => (
-          <li key={project.title}>
+          <li key={project.title} id={project.id} className="scroll-mt-24">
             <ProjectCard {...project} />
           </li>
         ))}

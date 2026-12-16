@@ -1,8 +1,20 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function ProjectCard({ imgUrl, title, description, stack, gitUrl, previewUrl, previewLabel }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <article className="glass-panel flex h-full flex-col overflow-hidden">
+    <motion.article
+      className="glass-panel flex h-full flex-col overflow-hidden hover:border-accent/40 hover:bg-raised"
+      initial={reduceMotion ? false : { opacity: 0.85, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      whileHover={reduceMotion ? undefined : { y: -3 }}
+      transition={{ duration: reduceMotion ? 0 : 0.25 }}
+    >
       {imgUrl && (
         <div className="relative aspect-video shrink-0 border-b border-line">
           <Image
@@ -27,6 +39,6 @@ export default function ProjectCard({ imgUrl, title, description, stack, gitUrl,
           {gitUrl && <a href={gitUrl} className="hover:underline" aria-label={"Source code for " + title}>Source code ↗</a>}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

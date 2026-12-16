@@ -1,6 +1,7 @@
 import { CircleStackIcon, CpuChipIcon, SparklesIcon } from "@heroicons/react/24/outline";
 import { FaAws } from "react-icons/fa";
 import {
+  SiAngular,
   SiClaude,
   SiCss,
   SiDocker,
@@ -21,7 +22,6 @@ import {
   SiTerraform,
   SiTypescript,
   SiVercel,
-  SiVuedotjs,
 } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
 
@@ -31,7 +31,7 @@ const technologyIcons = new Map([
   ["Next.js", SiNextdotjs],
   ["Tailwind CSS", SiTailwindcss],
   ["Tailwind", SiTailwindcss],
-  ["Vue.js", SiVuedotjs],
+  ["Angular", SiAngular],
   ["Node.js", SiNodedotjs],
   ["Python", SiPython],
   ["AWS", FaAws],
@@ -59,7 +59,7 @@ const skills = [
   {
     title: "Frontend Development",
     description: "Building responsive, accessible, and performant user interfaces with modern frameworks and tools.",
-    tools: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Vue.js"],
+    tools: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Angular"],
   },
   {
     title: "Backend & Cloud",

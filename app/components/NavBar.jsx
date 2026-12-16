@@ -48,7 +48,7 @@ export default function Navbar() {
             const id = section.toLowerCase();
             return (
               <li key={id}>
-                <Link href={"/#" + id} onClick={() => setOpen(false)} aria-current={currentSection === id ? "location" : undefined} className="block rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-white/5 hover:text-white aria-[current=location]:bg-cyan-300/15 aria-[current=location]:text-accent aria-[current=location]:ring-1 aria-[current=location]:ring-inset aria-[current=location]:ring-accent/35 xl:px-5">
+                <Link href={"/#" + id} onClick={() => setOpen(false)} aria-current={currentSection === id ? "location" : undefined} className="block rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-white/5 hover:text-white aria-[current=location]:bg-accent/15 aria-[current=location]:text-accent aria-[current=location]:ring-1 aria-[current=location]:ring-inset aria-[current=location]:ring-accent/35 xl:px-5">
                   {section}
                 </Link>
               </li>

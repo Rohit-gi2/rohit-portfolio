@@ -6,7 +6,7 @@ import { EnvelopeIcon, MapPinIcon, PaperAirplaneIcon, PhoneIcon } from "@heroico
 import githubIcon from "@/public/images/github-icon.svg";
 import linkedinIcon from "@/public/images/linkedin-icon.svg";
 
-const fieldClass = "mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-foreground placeholder:text-muted/75";
+const fieldClass = "mt-2 w-full rounded-xl border border-line bg-raised px-4 py-3 text-foreground placeholder:text-muted/75";
 const socialClass = "grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 hover:border-accent/50 hover:bg-white/10";
 
 export default function EmailSection() {
@@ -56,7 +56,7 @@ export default function EmailSection() {
               <MapPinIcon aria-hidden="true" className="size-10 rounded-xl border border-white/10 bg-white/5 p-2.5 text-accent" />
               <div>
                 <dt className="text-sm text-muted">Location</dt>
-                <dd className="font-semibold">Dallas, TX</dd>
+                <dd className="font-semibold">USA</dd>
               </div>
             </div>
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
@@ -96,7 +96,7 @@ export default function EmailSection() {
                 <textarea name="message" rows={5} required placeholder="Tell me about your project or role" className={fieldClass + " resize-y"} />
               </label>
               {status === "error" && <p role="alert" className="text-sm text-rose-200">Your message could not be sent. Try again or email me directly.</p>}
-              <button type="submit" disabled={status === "sending"} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background hover:bg-cyan-200 disabled:opacity-60">
+              <button type="submit" disabled={status === "sending"} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background hover:bg-accent-hover disabled:opacity-60">
                 {status === "sending" ? "Sending…" : "Send message"}
                 <PaperAirplaneIcon aria-hidden="true" className="size-5" />
               </button>
