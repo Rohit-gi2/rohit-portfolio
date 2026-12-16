@@ -18,7 +18,7 @@ export default function AboutSection({ headingLevel: Heading = "h2" }) {
           </p>
         </div>
         <div className="glass-panel p-6 sm:p-8">
-          <h3 className="text-lg font-semibold">Based in Dallas, TX</h3>
+          <h3 className="text-lg font-semibold">Based in United States</h3>
           <p className="mt-3 text-muted">Open to software engineering opportunities across US</p>
           <a href="mailto:i.rohit777@outlook.com" className="mt-5 inline-block break-all text-accent hover:underline">i.rohit777@outlook.com</a>
         </div>
